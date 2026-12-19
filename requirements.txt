@@ -1,0 +1,2 @@
+# Runtime + development dependencies. Prefer: pip install -e ".[dev]"
+-e .[dev]

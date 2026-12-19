@@ -1,0 +1,5 @@
+row,column,rule,value,message
+9,email,email,nina(at)example,'nina(at)example' is not a valid e-mail
+11,category,allowed,Toys,"'Toys' is not one of: Books, Games, Music"
+12,qty,min,-2,-2 is below the minimum 1
+13,order_date,not_future,2027-03-07,2027-03-07 is in the future

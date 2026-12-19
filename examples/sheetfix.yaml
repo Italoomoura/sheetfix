@@ -1,0 +1,30 @@
+# Config used for the example in the README:
+#   sheetfix clean examples/messy -c examples/sheetfix.yaml -o examples/output
+
+sheets: all
+
+rename:
+  amount_eur: amount
+  e_mail: email
+
+columns:
+  order_date:
+    type: date
+    required: true
+    not_future: true
+  customer:
+    required: true
+  amount:
+    type: number
+    min: 0
+  category:
+    allowed: [Books, Games, Music]
+  qty:
+    type: number
+    min: 1
+
+fuzzy:
+  enabled: true
+  columns: [order_date, customer, category, amount]
+  threshold: 88
+  action: flag

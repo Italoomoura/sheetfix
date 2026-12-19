@@ -1,0 +1,14 @@
+order_date,customer,category,amount,qty,email,source_file,source_sheet,possible_duplicate_of,duplicate_similarity
+2026-01-03,Anna Weber,Books,12.5,1,,sales_january.csv,,,
+2026-01-04,Max Braun,Games,59.9,2,,sales_january.csv,,,
+2026-01-05,Lena Fischer,Books,1234.0,10,,sales_january.csv,,,
+2026-01-07,Tom Klein,Music,,1,,sales_january.csv,,,
+2026-01-03,A. Weber,Books,12.5,1,,sales_january.csv,,1,100.0
+2026-02-01,Lena Fischer,Music,19.99,1,lena@example.com,sales_q1.xlsx,February,,
+2026-02-02,Tom Klein,Games,1299.0,1,tom@example.com,sales_q1.xlsx,February,,
+2026-02-09,Max Braun,Books,8.5,3,max@example.com,sales_q1.xlsx,February,,
+2026-02-10,Nina Roth,Games,45.0,2,nina(at)example,sales_q1.xlsx,February,,
+2026-02-02,Tom Kline,Games,1299.0,1,tom@example.com,sales_q1.xlsx,February,7,88.9
+2026-03-02,Anna Weber,Toys,15.0,1,anna@example.com,sales_q1.xlsx,March,,
+2026-03-05,Paul Schulz,Books,22.0,-2,paul@example.com,sales_q1.xlsx,March,,
+2027-03-07,Lena Fischer,Music,9.99,1,lena@example.com,sales_q1.xlsx,March,,
