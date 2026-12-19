@@ -1,8 +1,9 @@
 # sheetfix
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sheetfix-demo.streamlit.app)
 [![CI](https://github.com/Italoomoura/sheetfix/actions/workflows/ci.yml/badge.svg)](https://github.com/Italoomoura/sheetfix/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
-![Coverage](https://img.shields.io/badge/coverage-94%25-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)
 [![Ruff](https://img.shields.io/badge/lint-ruff-261230)](https://github.com/astral-sh/ruff)
 [![mypy](https://img.shields.io/badge/types-mypy-2a6db2)](https://mypy-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -16,6 +17,9 @@ tells you which rows look wrong, and writes a report you can send to someone.
 
 Use it from the **command line**, as a **Python library**, or in the **web app**: upload your
 files, tune the rules in the sidebar and download the results.
+
+**▶ Try it live: [sheetfix-demo.streamlit.app](https://sheetfix-demo.streamlit.app)** (no
+install needed; click *Try it with example files*).
 
 ![sheetfix web app: example files cleaned, near-duplicates and validation issues highlighted](docs/demo.gif)
 
@@ -201,7 +205,7 @@ sheetfix/
 streamlit_app.py   web app
 Dockerfile         image for the web app and the CLI
 scripts/record_demo.py   regenerates docs/demo.gif with Playwright
-tests/          pytest suite (94% branch coverage), including the web app via Streamlit AppTest
+tests/          pytest suite (95% branch coverage), including the web app via Streamlit AppTest
 ```
 
 ## Development

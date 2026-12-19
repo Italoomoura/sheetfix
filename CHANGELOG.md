@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - CI job that builds the image and checks the CLI and the web app inside it.
 - Web app tests with Streamlit's `AppTest`.
 - `scripts/record_demo.py` and `docs/demo.gif` for the README.
+- Live demo on Streamlit Community Cloud: https://sheetfix-demo.streamlit.app
 
 ## [0.2.0] - 2026-12-19
 
