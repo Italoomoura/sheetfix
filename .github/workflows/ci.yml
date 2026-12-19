@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,web]"
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,web]"
       - run: pytest --cov --cov-report=term --cov-report=xml
       - name: Smoke test the CLI on the examples
         run: sheetfix clean examples/messy -c examples/sheetfix.yaml -o ci_output
@@ -75,3 +75,22 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sheetfix .
+      - name: CLI works inside the image
+        run: docker run --rm -v "$PWD/examples:/data" sheetfix sheetfix clean /data/messy -c /data/sheetfix.yaml -o /tmp/out
+      - name: Web app answers its health check
+        run: |
+          docker run -d --name web -p 8501:8501 sheetfix
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs web
+          exit 1

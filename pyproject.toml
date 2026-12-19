@@ -35,6 +35,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+web = ["streamlit>=1.40"]
 dev = [
     "pytest>=7.0",
     "pytest-cov>=5.0",
@@ -60,12 +61,13 @@ path = "sheetfix/__init__.py"
 include = ["sheetfix", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["sheetfix"]
+files = ["sheetfix", "streamlit_app.py"]
 
 # ---------------------------------------------------------------- tooling
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
@@ -94,7 +96,7 @@ ignore = [
 
 [tool.mypy]
 python_version = "3.10"
-packages = ["sheetfix"]
+files = ["sheetfix", "streamlit_app.py", "scripts"]
 warn_unused_ignores = true
 warn_redundant_casts = true
 warn_return_any = false
@@ -103,5 +105,5 @@ no_implicit_optional = true
 check_untyped_defs = true
 
 [[tool.mypy.overrides]]
-module = ["matplotlib.*", "rapidfuzz.*", "openpyxl.*"]
+module = ["matplotlib.*", "rapidfuzz.*", "openpyxl.*", "playwright.*"]
 ignore_missing_imports = true

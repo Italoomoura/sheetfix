@@ -1,6 +1,6 @@
 """sheetfix: clean, merge, validate and summarise messy CSV and Excel files."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .cleaner import CleanLog, clean_files, clean_frame, normalise_column, parse_number
 from .config import ColumnRule, Config, FuzzyConfig, config_from_dict, load_config

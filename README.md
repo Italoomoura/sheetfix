@@ -14,6 +14,11 @@ separators, `1.234,56` next to `1,234.56`, stray spaces, `N/A` placeholders, dup
 "Anna Weber" in one file and "A. Weber" in the next. `sheetfix` turns them into one tidy table,
 tells you which rows look wrong, and writes a report you can send to someone.
 
+Use it from the **command line**, as a **Python library**, or in the **web app**: upload your
+files, tune the rules in the sidebar and download the results.
+
+![sheetfix web app: example files cleaned, near-duplicates and validation issues highlighted](docs/demo.gif)
+
 ```text
 $ sheetfix clean examples/messy -c examples/sheetfix.yaml -o output
 
@@ -48,13 +53,16 @@ First issues
 | **Validates** | per-column rules: `required`, `min`, `max`, `allowed`, `pattern`, `not_future`, `email` |
 | **Reports** | styled `clean.xlsx` (with `issues` and `near_duplicates` sheets), `clean.csv`, `issues.csv`, a self-contained `report.html`, `report.md` and `chart.png` |
 | **Fits in pipelines** | `--strict` exits with code 3 when data has issues; `--quiet`, `--format`, library API |
+| **Runs anywhere** | web app (Streamlit), Docker image, CLI on Windows, macOS and Linux |
 
 ## Install
 
 ```bash
 git clone https://github.com/Italoomoura/sheetfix.git
 cd sheetfix
-pip install .            # or: pip install -e ".[dev]" for development
+pip install .                # command line + library
+pip install ".[web]"         # + the web app
+pip install -e ".[dev,web]"  # development
 ```
 
 ## Quick start
@@ -68,6 +76,30 @@ sheetfix clean examples/messy -c examples/sheetfix.yaml -o output   # with rules
 Open `output/report.html` in a browser, or see [`examples/output/`](examples/output/).
 
 ![Chart](examples/output/chart.png)
+
+## Web app
+
+```bash
+pip install ".[web]"
+streamlit run streamlit_app.py      # opens http://localhost:8501
+```
+
+Upload CSV/Excel files or click **Try it with example files**. The sidebar controls sheet
+selection, date order and near-duplicate detection, and takes the same YAML rules as the CLI.
+Results come in tabs: the clean table with problem rows highlighted, a before/after view per
+input table, near-duplicates, validation issues, a summary, and downloads (`.xlsx`, `.csv`,
+`report.html`, or everything as a `.zip`). Uploaded files are processed in a temporary folder
+and deleted right after.
+
+## Docker
+
+```bash
+docker build -t sheetfix .
+docker run -p 8501:8501 sheetfix                                    # web app
+docker run --rm -v "$PWD:/data" sheetfix sheetfix clean /data/in -o /data/out   # CLI
+```
+
+The image runs as a non-root user and has a health check on `/_stcore/health`.
 
 ## Command line
 
@@ -166,13 +198,16 @@ sheetfix/
   pipeline.py   load -> clean -> dedupe -> validate
   report.py     Excel, CSV, Markdown, HTML and chart output
   cli.py        Typer + Rich command line
-tests/          pytest suite (94% branch coverage)
+streamlit_app.py   web app
+Dockerfile         image for the web app and the CLI
+scripts/record_demo.py   regenerates docs/demo.gif with Playwright
+tests/          pytest suite (94% branch coverage), including the web app via Streamlit AppTest
 ```
 
 ## Development
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,web]"
 pre-commit install          # ruff, ruff-format and mypy on every commit
 
 pytest --cov                # tests + coverage (fails under 85%)
@@ -181,7 +216,8 @@ mypy
 ```
 
 CI runs lint, type checks, the test suite on Python 3.10-3.13 (Linux, plus Windows and macOS),
-a smoke test of the CLI on the examples, and a package build. See [CHANGELOG.md](CHANGELOG.md).
+a smoke test of the CLI on the examples, a package build, and a Docker build that checks both
+the CLI and the web app's health endpoint inside the container. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Limits
 

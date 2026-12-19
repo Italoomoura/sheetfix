@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-19
+
+### Added
+- Web app (`streamlit_app.py`): upload files or try the examples, change settings and YAML
+  rules in the sidebar, see the clean table with problem rows highlighted, before/after per
+  input table, near-duplicates, issues and a summary, and download every output or a `.zip`.
+- `web` extra (`pip install ".[web]"`); `requirements.txt` now installs it for Streamlit
+  Community Cloud.
+- Dockerfile (non-root, health check) running the web app by default and the CLI on demand.
+- CI job that builds the image and checks the CLI and the web app inside it.
+- Web app tests with Streamlit's `AppTest`.
+- `scripts/record_demo.py` and `docs/demo.gif` for the README.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added
